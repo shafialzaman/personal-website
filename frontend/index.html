@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shafial Zaman</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="starfield"></canvas>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div id="ufo-fleet"></div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-orb">SZ</div>
+          <div>
+            <div class="logo-text">Shafial<br />Zaman</div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span class="status-dot"></span>
+          <span>Offline AI + Local Backend</span>
+        </div>
+
+        <nav class="nav-section">
+          <div class="nav-label-header">Navigation</div>
+
+          <button class="nav-item active" data-page="home" type="button">
+            <div class="nav-icon-wrap">🏠</div>
+            <div class="nav-text">
+              <span class="nav-name">Home</span>
+              <span class="nav-sub">Profile</span>
+            </div>
+          </button>
+
+          <button class="nav-item" data-page="chat" type="button">
+            <div class="nav-icon-wrap">🛸</div>
+            <div class="nav-text">
+              <span class="nav-name">Chat AI</span>
+              <span class="nav-sub">Shazam</span>
+            </div>
+          </button>
+
+          <button class="nav-item" data-page="experience" type="button">
+            <div class="nav-icon-wrap">🚀</div>
+            <div class="nav-text">
+              <span class="nav-name">Experience</span>
+              <span class="nav-sub">Work Log</span>
+            </div>
+          </button>
+
+          <button class="nav-item" data-page="projects" type="button">
+            <div class="nav-icon-wrap">⭐</div>
+            <div class="nav-text">
+              <span class="nav-name">Projects</span>
+              <span class="nav-sub">Builds</span>
+            </div>
+          </button>
+
+          <button class="nav-item" data-page="games" type="button">
+            <div class="nav-icon-wrap">🎮</div>
+            <div class="nav-text">
+              <span class="nav-name">Games</span>
+              <span class="nav-sub">Arcade Bay</span>
+            </div>
+          </button>
+
+          <button class="nav-item" data-page="contact" type="button">
+            <div class="nav-icon-wrap">📡</div>
+            <div class="nav-text">
+              <span class="nav-name">Contact</span>
+              <span class="nav-sub">Connect</span>
+            </div>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div>San Jose, CA</div>
+          <div>Tesla · Software PM</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="page active" id="page-home">
+          <header class="page-header">
+            <div class="page-header-left home-contact-header">
+              <h2>Shafial Zaman</h2>
+              <p>SOFTWARE PM + BERKELEY ENGINEER</p>
+              <div class="home-header-links">
+                <a href="mailto:shafialzaman@berkeley.edu">Email</a>
+                <a href="https://linkedin.com/in/shafialzaman" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/shafialzaman" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="header-badge">
+              <span class="status-dot"></span>
+              <span>Online Presence</span>
+            </div>
+          </header>
+
+          <div class="page-body">
+            <article class="glass-card">
+              <div class="card-tag tag-cyan">Profile</div>
+              <h3 class="card-title">About Me</h3>
+              <p class="card-body">
+                Materials Science &amp; Engineering + CS from UC Berkeley, class of 2025. I build AI systems that bridge software and
+                the physical world, with recent work on enterprise automation and agentic workflows.
+              </p>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">LangChain</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">CUDA</span>
+                <span class="skill-tag">Docker</span>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-indigo">Current Focus</div>
+              <h3 class="card-title">software PM @ tesla (enterprise process and systems)</h3>
+              <p class="card-body">
+                Building end-to-end workflows that automate supplier operations globally and reduce enterprise cycle time. Focused on
+                product strategy, integration, and shipping reliable internal systems.
+              </p>
+            </article>
+
+            <div class="photo-burger-stack home-tesla-photo">
+              <div class="photo-burger-item">
+                <img src="./IMG_5341.jpg" alt="Shafial photo 1" />
+              </div>
+              <div class="photo-burger-item">
+                <img src="./IMG_9374.jpeg" alt="Shafial photo 2" />
+              </div>
+            </div>
+
+            <div class="home-racer-stage">
+              <canvas class="game-canvas" id="drift-canvas" width="1536" height="768"></canvas>
+
+              <div class="game-controls">
+                <span>Controls: A/D or Arrow Left/Right steer · Arrow Up/Down depth · Space boost + flames</span>
+                <div class="racer-actions">
+                  <button class="chip" id="drift-restart" type="button">Restart</button>
+                  <button class="chip" id="drift-vehicle-toggle" type="button">Vehicle: BMW E36</button>
+                </div>
+              </div>
+
+              <div class="vehicle-menu" id="drift-vehicle-menu" hidden>
+                <button class="chip vehicle-option active" data-vehicle="e36" type="button">BMW E36 M3</button>
+                <button class="chip vehicle-option" data-vehicle="cybertruck" type="button">Tesla Cybertruck</button>
+              </div>
+
+              <div class="game-meta">
+                <span id="drift-score">Score: 0</span>
+                <span id="drift-high">High Score: 0</span>
+                <span id="drift-state">Status: Running</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-chat">
+          <header class="page-header">
+            <div class="page-header-left">
+              <h2>Shazam Copilot</h2>
+              <p>Local AI Chat</p>
+            </div>
+            <div class="header-badge" id="chat-status-label">Shazam Local Mode</div>
+          </header>
+
+          <div class="messages-area" id="messages">
+            <div class="message">
+              <div class="msg-avatar ai">SHZ</div>
+              <div class="msg-bubble ai">
+                Shazam is online. Ask about experience, projects, skills, or contact details.
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="prompt-chips">
+              <button class="chip" data-prompt="Summarize Shafial's Tesla impact.">Tesla Impact</button>
+              <button class="chip" data-prompt="What are his top AI/ML projects?">Top AI Projects</button>
+              <button class="chip" data-prompt="What tools and skills does he use most?">Skills Stack</button>
+              <button class="chip" data-prompt="How can I contact him?">Contact</button>
+            </div>
+
+            <div class="composer-inner">
+              <input class="composer-input" id="chat-input" placeholder="Ask anything about resume, projects, and experience..." />
+              <button class="send-btn" id="send-btn" type="button">
+                Send <span class="send-arrow">➤</span>
+              </button>
+            </div>
+            <div class="composer-hint" id="chat-mode-hint">Shazam local mode · No external API charges</div>
+          </div>
+        </section>
+
+        <section class="page" id="page-experience">
+          <header class="page-header">
+            <div class="page-header-left">
+              <h2>Experience</h2>
+              <p>Work Log</p>
+            </div>
+            <div class="header-badge">6 Roles</div>
+          </header>
+
+          <div class="page-body">
+            <article class="glass-card">
+              <div class="card-tag tag-indigo">Work</div>
+              <h3 class="card-title">Tesla — Software Product Manager</h3>
+              <div class="card-subtitle">Enterprise Process and Systems · Fremont, CA</div>
+              <div class="card-date">June 2025 – Present</div>
+              <div class="card-body">
+                <ul>
+                  <li>Own supplier portal and enterprise operations workflows used by 10,000+ suppliers and 300+ engineers.</li>
+                  <li>Built agentic AI workflows with LangChain + MCP to accelerate proposal validation and reduce global cycle time.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-indigo">Work</div>
+              <h3 class="card-title">Tesla — Software Product Manager Intern</h3>
+              <div class="card-subtitle">Fremont, CA</div>
+              <div class="card-date">Jan 2024 – Aug 2024</div>
+              <div class="card-body">
+                <ul>
+                  <li>Shipped packaging-vision CNN and enterprise process fixes that reduced system error rates and improved invoice integrity.</li>
+                  <li>Automated SQL ETLs and KPI tracking to resolve invoice discrepancies and support EMEA launch scaling.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-cyan">Research</div>
+              <h3 class="card-title">UC Berkeley EECS (Salahuddin Group) — ML Research Intern</h3>
+              <div class="card-subtitle">Berkeley, CA</div>
+              <div class="card-date">Sep 2022 – Aug 2024</div>
+              <div class="card-body">
+                <ul>
+                  <li>Developed graph-based ML models for semiconductor and ferroelectric materials prediction with high-accuracy benchmarks.</li>
+                  <li>Integrated NequIP/CUDA + atomistic simulation tooling to accelerate structure-property experiments.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-purple">Contract</div>
+              <h3 class="card-title">Autodesk — Technical Project Manager (Contract)</h3>
+              <div class="card-subtitle">San Francisco, CA</div>
+              <div class="card-date">Aug 2023 – Dec 2023</div>
+              <div class="card-body">
+                <ul>
+                  <li>Scoped AI/robotics/computer-vision collaboration opportunities with Autodesk Research partners.</li>
+                  <li>Advised generative-design and digital-twin strategy for battery and clean-tech workflows.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-purple">Engineering</div>
+              <h3 class="card-title">Socialtrait.ai — Software Engineer Intern</h3>
+              <div class="card-subtitle">San Francisco, CA</div>
+              <div class="card-date">May 2023 – Aug 2023</div>
+              <div class="card-body">
+                <ul>
+                  <li>Improved recommendation model performance and user engagement with Python/TensorFlow pipelines.</li>
+                  <li>Built production integrations across payments and communication APIs to improve system interoperability.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-purple">Contract</div>
+              <h3 class="card-title">Microsoft — Strategy Consultant (Contract)</h3>
+              <div class="card-subtitle">San Francisco, CA</div>
+              <div class="card-date">Jan 2023 – May 2023</div>
+              <div class="card-body">
+                <ul>
+                  <li>Conducted SQL-driven competitor analysis and forecasting to shape Microsoft Loop product strategy.</li>
+                  <li>Defined KPI-backed GTM recommendations that improved acquisition and visibility performance.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-projects">
+          <header class="page-header">
+            <div class="page-header-left">
+              <h2>Projects</h2>
+              <p>Website + Resume Summary</p>
+            </div>
+            <div class="header-badge">6 Projects</div>
+          </header>
+
+          <div class="page-body">
+            <article class="glass-card project-hud">
+              <div class="project-filter-row">
+                <button class="chip project-filter active" data-filter="all" type="button">All</button>
+                <button class="chip project-filter" data-filter="ai" type="button">AI/ML</button>
+                <button class="chip project-filter" data-filter="systems" type="button">Systems</button>
+                <button class="chip project-filter" data-filter="games" type="button">Games</button>
+              </div>
+              <div class="project-search-row">
+                <input class="composer-input" id="project-search" type="text" placeholder="Search projects, tools, or topics..." />
+                <span class="project-count" id="project-count">Showing 6 / 6</span>
+              </div>
+            </article>
+
+            <div class="cards-grid">
+              <article class="glass-card project-card" data-category="systems games" data-search="the world is yours java procedural world generation save load deterministic ui hud">
+                <div class="card-tag tag-purple">Game Systems</div>
+                <h3 class="card-title">The World is Yours (Java)</h3>
+                <div class="card-subtitle">2D Procedural World Engine</div>
+                <div class="card-body"><ul><li>Designed 2D generator with pseudo-random rooms, hallways, walls, and tiles.</li><li>Built menu + HUD UI with objective and tile-state feedback.</li><li>Implemented deterministic controls with save/load persistence in text files.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="ai games" data-search="multi-agent pacman search python minimax alpha beta expectimax heuristic evaluation">
+                <div class="card-tag tag-cyan">AI/Game AI</div>
+                <h3 class="card-title">Multi-agent Pacman Search (Python)</h3>
+                <div class="card-subtitle">Adversarial + Probabilistic Planning</div>
+                <div class="card-body"><ul><li>Implemented Minimax, Alpha-Beta, and Expectimax for probabilistic ghost behavior.</li><li>Engineered dynamic evaluation heuristics to improve high-depth decision quality.</li><li>Reduced runtime in complex state spaces with pruning and optimized transitions.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="systems ai" data-search="kachow c python openmp open mpi simd convolution valgrind cgdb custom tests">
+                <div class="card-tag tag-indigo">HPC</div>
+                <h3 class="card-title">Kachow (C, Python)</h3>
+                <div class="card-subtitle">Parallel Convolution Engine</div>
+                <div class="card-body"><ul><li>Optimized 2D convolutions in C using SIMD and OpenMP parallelism.</li><li>Implemented Open MPI coordinator for distributed workload orchestration.</li><li>Built debugging and custom test tooling with Python, valgrind, and cgdb.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="systems" data-search="build your own world java procedural generation perlin noise spatial partitioning save load">
+                <div class="card-tag tag-purple">Systems</div>
+                <h3 class="card-title">Build Your Own World</h3>
+                <div class="card-subtitle">Procedural Terrain + State Persistence</div>
+                <div class="card-body"><ul><li>Generated deterministic terrain and structures with partitioned world chunks.</li><li>Implemented save/load serialization for persistent stateful gameplay.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="ai games" data-search="bayesian pacman ai particle filtering variable elimination approximate inference">
+                <div class="card-tag tag-cyan">AI/ML</div>
+                <h3 class="card-title">Bayesian Pacman AI</h3>
+                <div class="card-subtitle">Inference-driven Agent</div>
+                <div class="card-body"><ul><li>Built Bayesian tracking with particle filtering for ghost-state estimation.</li><li>Integrated variable elimination and approximate inference for faster planning.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="systems ai" data-search="robotic haptic sensing interface arduino c++ python solidworks 3d printing capstone">
+                <div class="card-tag tag-indigo">Capstone</div>
+                <h3 class="card-title">Robotic Haptic Sensing Interface</h3>
+                <div class="card-subtitle">Senior Engineering Capstone Award</div>
+                <div class="card-body"><ul><li>Designed single-print resistive touch interface for robotic-arm feedback loops.</li><li>Programmed Arduino C++ multiplexed scanning to map pressure-to-coordinate input.</li><li>Fabricated flexible sensor matrices with dielectric-spaced conductive layers.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="ai games" data-search="bayesian pacman ai particle filtering variable elimination approximate inference python cuda pytorch">
+                <div class="card-tag tag-cyan">AI/ML</div>
+                <h3 class="card-title">Bayesian Pacman AI</h3>
+                <div class="card-subtitle">Python · CUDA · PyTorch</div>
+                <div class="card-body"><ul><li>Integrated minimax, alpha-beta, and expectimax with dynamic state evaluation for strategic play.</li><li>Built Bayesian Network and particle filtering agent for ghost tracking under uncertainty.</li><li>Added variable elimination and approximate inference for faster predictive decisions.</li></ul></div>
+              </article>
+
+              <article class="glass-card project-card" data-category="systems games" data-search="build your own world java procedural generation perlin noise save load deterministic">
+                <div class="card-tag tag-purple">Systems</div>
+                <h3 class="card-title">Build Your Own World (Java)</h3>
+                <div class="card-subtitle">Procedural Generation + Persistence</div>
+                <div class="card-body"><ul><li>Built procedural 2D world generation with terrain/structure synthesis in Java.</li><li>Implemented deterministic interaction logic and persistent save/load state management.</li><li>Designed the core gameplay loop for reproducible world evolution.</li></ul></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-games">
+          <header class="page-header">
+            <div class="page-header-left">
+              <h2>Games</h2>
+              <p>Arcade Bay</p>
+            </div>
+            <div class="header-badge">Interactive Minis</div>
+          </header>
+
+          <div class="page-body">
+            <div class="games-grid">
+              <article class="glass-card game-card game-card-wide">
+                <div class="card-tag tag-cyan">Top Game</div>
+                <h3 class="card-title">Mamba PixelShoot</h3>
+                <div class="card-subtitle">Green-release timing + arcade swish physics</div>
+                <canvas class="game-canvas" id="pixeldunk-canvas" width="880" height="360"></canvas>
+                <div class="game-controls">
+                  <span>Hold/Release Space or mouse to shoot</span>
+                  <button class="chip" id="pixeldunk-restart" type="button">Restart</button>
+                </div>
+                <div class="game-meta">
+                  <span id="pixeldunk-score">Score: 0</span>
+                  <span id="pixeldunk-high">High Score: 0</span>
+                  <span id="pixeldunk-state">Status: Ready</span>
+                </div>
+              </article>
+
+              <article class="glass-card game-card">
+                <div class="card-tag tag-indigo">Runner</div>
+                <h3 class="card-title">One Button Chaos</h3>
+                <div class="card-subtitle">Mario-inspired one-button challenge</div>
+                <canvas class="game-canvas" id="chaos-canvas" width="560" height="320"></canvas>
+                <div class="game-controls">
+                  <span>Press Space or click to jump</span>
+                  <button class="chip" id="chaos-restart" type="button">Restart</button>
+                </div>
+                <div class="game-meta">
+                  <span id="chaos-score">Score: 0</span>
+                  <span id="chaos-high">High Score: 0</span>
+                  <span id="chaos-state">Status: Ready</span>
+                </div>
+              </article>
+
+              <article class="glass-card game-card">
+                <div class="card-tag tag-purple">Casual</div>
+                <h3 class="card-title">Star Catch</h3>
+                <div class="card-subtitle">Arcade catch game</div>
+                <canvas class="game-canvas" id="starcatch-canvas" width="560" height="320"></canvas>
+                <div class="game-controls">
+                  <span>Move mouse (or A/D) to catch stars</span>
+                  <button class="chip" id="starcatch-restart" type="button">Restart</button>
+                </div>
+                <div class="game-meta">
+                  <span id="starcatch-score">Score: 0</span>
+                  <span id="starcatch-high">High Score: 0</span>
+                  <span id="starcatch-state">Status: Ready</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-contact">
+          <header class="page-header">
+            <div class="page-header-left">
+              <h2>Contact</h2>
+              <p>Connect</p>
+            </div>
+            <div class="header-badge">Open to Collaborate</div>
+          </header>
+
+          <div class="page-body contact-body">
+            <article class="glass-card contact-intro">
+              <div class="card-tag tag-cyan">Reach Out</div>
+              <h3 class="card-title">Let&apos;s Build Something Real</h3>
+              <p class="card-body">
+                I like building practical AI systems, product workflows, and polished interfaces. Reach out for software PM, ML,
+                automation, or collaboration opportunities.
+              </p>
+            </article>
+
+            <a class="contact-link" href="mailto:shafialzaman@berkeley.edu">
+              <span class="contact-icon">✉️</span>
+              <span class="contact-info">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">shafialzaman@berkeley.edu</span>
+              </span>
+              <span class="contact-arrow">→</span>
+            </a>
+
+            <a class="contact-link" href="https://linkedin.com/in/shafialzaman" target="_blank" rel="noreferrer">
+              <span class="contact-icon">in</span>
+              <span class="contact-info">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">linkedin.com/in/shafialzaman</span>
+              </span>
+              <span class="contact-arrow">→</span>
+            </a>
+
+            <a class="contact-link" href="https://github.com/shafialzaman" target="_blank" rel="noreferrer">
+              <span class="contact-icon">{} </span>
+              <span class="contact-info">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">github.com/shafialzaman</span>
+              </span>
+              <span class="contact-arrow">→</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

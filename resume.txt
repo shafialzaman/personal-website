@@ -1,0 +1,72 @@
+Shafial Zaman
+shafialzaman@berkeley.edu | shafialzaman.netlify.app | linkedin.com/in/shafialzaman | github.com/shafialzaman | 714.471.4928
+
+EDUCATION
+
+University of California, Berkeley | B.S. Materials Science & Engineering, Computer Science | Berkeley, CA | Graduated: August 2025
+
+Relevant Coursework: Database Systems, Artificial Intelligence, Computer Architecture, Data Structures, Internet Protocols, Thermodynamics, Discrete Mathematics, Probability Theory, Thin-Film Science, Electronic Materials, Polymeric Materials, Additive Manufacturing Processes, Corrosion, Solid Mechanics, Experimental Materials Science, Mechanical Behaviors, Phase Transformations, Materials Characterization
+
+Affiliations: Association for Computing Machinery, Institution of Electrical and Electronics Engineers, SBC Strategy Consulting, Computer Science Undergraduate Association, Undergraduate Research Apprentice Program, Materials Science and Engineering Association
+
+WORK EXPERIENCE
+
+Tesla | Software Product Manager (Enterprise Process and Systems) | Fremont, CA | June 2025 - Present
+- Managed enterprise supplier portal application supporting 10,000+ suppliers and 300+ engineers using Python and SQL and debugging C# issues.
+- Supported Location Master database initiatives, configuring 400+ warehouses, tracking KPIs in Jira, and managing downstream data pipelines.
+- Developed an agentic AI workflow using LangChain and MCP tooling to automate supplier part proposal submission and evaluation, accelerating global process engineer reviews, improving validation quality, and reducing end-to-end cycle time across regions.
+
+Tesla | Software Product Manager Intern | Fremont, CA | January 2024 - August 2024
+- Developed Convolutional Neural Network to classify part-packaging images using Python and TensorFlow, achieving 98% validation accuracy.
+- Reduced enterprise packaging system errors to 0.2% by debugging ERP and MRP systems, managing support tickets to drive changes.
+- Addressed $20M in invoice discrepancies by automating SQL ETLs of system efficiency, diagnosing root causes, and tracking KPIs in Tableau.
+- Worked cross-functionally with EMEA distribution team to launch IPO discrepancy management, scaling processes from 5 to 297 Service Centers.
+
+UC Berkeley College of Engineering, EECS (Salahuddin Group) | Machine Learning Research Intern | Berkeley, CA | September 2022 - August 2024
+- Developed Message-Passing Neural Network frameworks in Python for semiconductor heterostructure property prediction with 97% accuracy.
+- Simulated tetrahedral and amorphous silica models with LAMMPS, NWChem, and ASE, validating structural and energetic behavior via SQL.
+- Implemented Equivariant Graph Neural Networks with NequIP and CUDA, using DFT-derived Hamiltonians to accelerate ferroelectric modeling.
+
+Autodesk | Technical Project Manager (Contract) | San Francisco, CA | August 2023 - December 2023
+- Partnered with Autodesk Research to target innovative collaborations across the AI, robotics, computer vision, and computer modeling sectors.
+- Consulted AI-based generative design and digital twin solutions for lithium-ion batteries to enhance energy storage in clean tech applications.
+
+Socialtrait.ai | Software Engineer Intern | San Francisco, CA | May 2023 - August 2023
+- Enhanced AI-based recommendation system using Python and TensorFlow, boosting user engagement and model convergence speed by 80%.
+- Developed transformer reinforcement learning with Monte Carlo Tree Search and PPO, optimizing deep search decision-making accuracy to 96%.
+- Engineered scalable API integrations in JavaScript, optimizing payment processing, email automation, and interoperability across applications.
+
+Microsoft | Strategy Consultant (Contract) | San Francisco, CA | January 2023 - May 2023
+- Conducted SQL-driven competitor analysis and time-series forecasting in order to refine Microsoft Loop's product strategy and market positioning.
+- Devised product marketing strategy, tracking KPIs to enhance brand visibility and increase online customer acquisition channel traffic by 30%.
+
+PROJECTS
+
+Robotic Haptic Sensing Interface (Senior Engineering Capstone Project Award) | Arduino, C++, Python, SolidWorks, 3D-Printing
+- Designed and validated a single-print, resistive touchscreen system for robotic arms, leveraging HIL simulation for real-time feedback.
+- Programmed Arduino UNO R3 with C++ to scan multiplexed grid inputs, detecting resistance changes to translate touch into coordinates.
+- Manufactured flexible, conductive sensor matrices with 2mm width, using dielectric spacers between copper layers for seamless haptic feedback.
+
+Bayesian Pacman AI | Python, CUDA, PyTorch
+- Integrated Pacman Minimax, Alpha-Beta Pruning, and Expectimax with dynamic state evaluation for strategic play against probabilistic agents.
+- Developed AI agent using Bayesian Networks and Particle Filtering for enhanced, efficient ghost tracking in uncertain environments.
+- Optimized agent interface with Variable Elimination and Approximate Inference algorithms for improved predictive decision-making.
+
+Build Your Own World | Java
+- Developed a procedural 2D world generator in Java, leveraging Perlin noise and spatial partitioning for dynamic terrain and structure generation.
+- Implemented deterministic user interactions with a save/load system, using serialized game state management for persistent world progression.
+
+LEADERSHIP
+
+UC Berkeley SBC Strategy Consulting | Vice President of Projects | Berkeley, CA | December 2023 - May 2024
+- Managed strategic sourcing initiatives for major clients like Adobe, DoorDash, and Reddit, integrating market insights to enhance engagement.
+- Spearheaded project management training with a focus on KPIs and value proposition, developing effective product roadmaps for key clients.
+- Led contract negotiations and signings, provided critical project feedback aligned with performance metrics, and monitored project milestones.
+
+SKILLS AND ACTIVITIES
+
+Programming Languages: Python, Java, C++, SQL, C, RISC-V, MATLAB, Shell, R, Rust, Go, x86 Assembly, Scheme, TypeScript
+
+Development Tools: PyTorch, TensorFlow, CUDA, Docker, Git, Kafka, SolidWorks, Jenkins, Lambda, Spark, GraphQL, Kubernetes
+
+Interests: Basketball, Cars, Gaming, Music, Cooking, Reading, Design, Biking, Sightseeing
